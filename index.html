@@ -613,16 +613,27 @@
     } catch (e) {
       // 斷網或訊號極差時，自動沿用 validPass（即上次連網同步的最新主密碼）
     }
+    
 
-    // 每次打開網頁都必須手動輸入並核對成功才會放行
-    if (inputPass === validPass) {
-      const overlay = document.getElementById("fb-lock-overlay");
-      if (overlay) overlay.style.setProperty("display", "none", "important");
-    } else {
-      errEl.textContent = "通行碼錯誤，請重新確認";
-      errEl.style.display = "block";
-    }
-  };
+    // 1. 原本按下送出時的驗證（記住已通過的密碼）
+  if (inputPass === validPass) {
+    localStorage.setItem("UNLOCKED_PASS", validPass);
+    const overlay = document.getElementById("fb-lock-overlay");
+    if (overlay) overlay.style.setProperty("display", "none", "important");
+  } else {
+    errEl.textContent = "通行碼錯誤，請重新確認";
+    errEl.style.display = "block";
+  }
+};
+
+// 2. 網頁一載入時自動檢查：如果之前已經輸入過目前最新的密碼，直接隱藏遮罩
+(function autoUnlock() {
+  const savedPass = localStorage.getItem("BACKUP_KEY") || localStorage.getItem("UNLOCKED_PASS");
+  if (localStorage.getItem("UNLOCKED_PASS") && localStorage.getItem("UNLOCKED_PASS") === savedPass) {
+    const overlay = document.getElementById("fb-lock-overlay");
+    if (overlay) overlay.style.setProperty("display", "none", "important");
+  }
+})();
 </script>
   
 <script src="https://blackshiba1911.github.io/retirement-calculator/theme.js"></script>
