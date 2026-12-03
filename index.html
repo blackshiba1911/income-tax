@@ -628,7 +628,7 @@
 
 // 2. 網頁一載入時自動檢查：如果之前已經輸入過目前最新的密碼，直接隱藏遮罩
 (function autoUnlock() {
-  const savedPass = localStorage.getItem("BACKUP_KEY") || localStorage.getItem("UNLOCKED_PASS");
+  const savedPass = localStorage.getItem(BACKUP_KEY) || localStorage.getItem("UNLOCKED_PASS");
   if (localStorage.getItem("UNLOCKED_PASS") && localStorage.getItem("UNLOCKED_PASS") === savedPass) {
     const overlay = document.getElementById("fb-lock-overlay");
     if (overlay) overlay.style.setProperty("display", "none", "important");
